@@ -1,0 +1,120 @@
+show databases;
+create database Manasadb;
+use Manasadb;
+show databases;
+create table students(name varchar(10),id int primary key, dept varchar(50));
+
+insert into students values('manasa',1,'DS');
+insert into students values('mahi',2,'CS'),('Jimin',3,'AI');
+
+select * from students;
+
+update students set phone_no=9283774758 where id=1;
+
+alter table students modify phone_no varchar(20);
+
+update students set phone_no='9283774758' where id=1;
+update students set phone_no='9173774758' where id=2;
+update students set phone_no='9841774756' where id=3;
+update students set name='Manas' where id=3;
+
+select * from students;
+
+alter table students add email varchar(20);
+
+alter table students rename column email to address;
+
+select * from students;
+alter table students drop column address;
+
+create table std1 (id int auto_increment primary key,
+                   name varchar(10) not null,
+                   email varchar(50) unique not null,
+                   age int,
+                   city varchar(10),
+                   score decimal(5,2) default 0.00,
+                   enroll date ,
+                   is_active boolean default true,
+                   created_at timestamp default current_timestamp);
+
+show tables;
+desc std1;
+
+ INSERT INTO std1(name,email,age,city,score,enroll,is_active,created_at)
+VALUES('manas','manasa123@gmail',20,'bnglr',91.07,'2025-08-16',TRUE,'2026-06-18');
+
+ INSERT INTO std1(name,email,age,city,score,enroll,is_active,created_at)
+VALUES('Jimin','Jimin123@gmail',21,'bnglr',91.07,'2025-08-16',TRUE,'2026-06-18');
+
+ INSERT INTO std1(name,email,age,city,score,enroll,is_active,created_at)
+VALUES('JK','JK123@gmail',22,'bnglr',92.07,'2025-08-16',TRUE,'2026-06-18');
+
+select * from std1;
+
+select * from std1 order by age;
+select * from std1 where age>20;
+
+create database Join_db;
+use Join_db;
+
+create table transactions
+(
+t_id int primary key auto_increment,
+name varchar(50),
+amount int,
+customer_id int unique
+);
+
+insert into transactions values
+(1,'Manas',100,101),
+(2,'Mahi',1000,104),
+(3,'JK',5000,102),
+(4,'Jimin',500,103);
+
+insert into transactions(name) values('RM');
+select * from transactions;
+
+create table customer
+(
+T_id int primary key auto_increment,
+name varchar(50),
+amount int,
+c_id int,
+foreign key (c_id) references transactions(customer_id)
+);
+
+insert into customer values
+
+(1,'Manas',100,101),
+(2,'Mahi',1000,104),
+(3,'JK',5000,102),
+(4,'Jimin',500,103);
+
+insert into customer (name,amount)values('Suga',2000);
+
+select * from customer;
+
+select customer.c_id, customer.name, customer.amount from customer 
+inner join 
+transactions on customer.c_id=transactions.customer_id;
+
+-- Aggregate fuunctions
+
+create table sales(product_id int primary key,s_id int,quantity int);
+
+insert into sales values
+(1,101,200),(2,102,300),(3,103,400),(4,104,1000),(5,105,150);
+
+select * from sales;
+
+select sum(quantity) from sales;
+
+select max(quantity) from sales;
+
+select min(quantity) from sales;
+
+select count(quantity) from sales;
+
+select avg(quantity) from sales;
+
+
