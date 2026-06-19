@@ -1,0 +1,50 @@
+CREATE DATABASE Bank;
+USE Bank;
+
+CREATE TABLE customers
+(
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name VARCHAR(50),
+    phone VARCHAR(15),
+    city VARCHAR(50),
+    account_number BIGINT UNIQUE
+);
+
+INSERT INTO customers(customer_name, phone, city, account_number)
+VALUES
+('Manasa','9876543210','Madanapalle',10001),
+('Ravi','9876543211','Tirupati',10002),
+('Sita','9876543212','Chittoor',10003);
+
+
+CREATE TABLE transactions1
+(
+    transaction_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT,
+    transaction_date DATE,
+    amount DECIMAL(10,2),
+    transaction_type VARCHAR(20),
+
+    FOREIGN KEY(customer_id)
+    REFERENCES customers(customer_id)
+);
+
+INSERT INTO transactions1(customer_id, transaction_date, amount, transaction_type)
+VALUES
+(1,'2026-06-18',5000,'Deposit'),
+(1,'2026-06-18',2500,'Withdrawal'),
+(2,'2026-06-18',4000,'Deposit'),
+(2,'2026-06-19',4000,'Deposit'),
+(3,'2026-06-19',1500,'Withdrawal'),
+(3,'2026-06-19',5000,'Deposit');
+
+SELECT *
+FROM transactions1
+WHERE amount > 3000;
+
+SELECT transaction_date,AVG(amount) AS average_amount
+FROM transactions1
+GROUP BY transaction_date;
+
+SELECT SUM(amount) AS total_amount
+FROM transactions1;
