@@ -1,0 +1,128 @@
+use join_db;
+create table accounts(ac_id int primary key,cust_name varchar(50),balance int);
+
+insert into accounts values (101,'manasa',2000),(102,'Jimin',3000),(103,'JK',5000);
+
+select * from accounts;
+
+delimiter //
+create procedure get_siaa()
+begin
+select * from accounts;
+end //
+delimiter ;
+
+call get_siaa();
+
+
+delimiter //
+
+DELIMITER //
+
+use join_db;
+
+ create table employee
+ (
+ e_id int primary key auto_increment,
+ e_name varchar(30),
+ salary int
+ );
+ 
+ insert into employee values
+ (1,'manasa',25000),
+ (2,'mahi',30000),
+ (3,'Anji',35000);
+ 
+ select * from employee;
+ 
+ 
+ 
+ --      TRIGGER FOR INSERT
+ 
+ INSERT INTO employee(e_id,e_name, salary)
+VALUES (5,'Jennie', 60000);
+
+DELIMITER //
+
+CREATE TRIGGER emp_after_insert1
+AFTER INSERT
+ON employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO emp_msg(message)
+    VALUES (
+        CONCAT(
+            'New employee added: ',
+            NEW.e_id,
+            NEW.e_name,
+            ', Salary: ',
+            NEW.salary
+        )
+    );
+END //
+
+DELIMITER ;
+
+select * from emp_msg;
+
+
+
+--    TRIGGER FOR UPDATE   
+
+UPDATE employee
+SET salary = 55000
+WHERE e_id = 1;
+ 
+ DELIMITER //
+
+CREATE TRIGGER emp_after_update2
+AFTER UPDATE
+ON employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO emp_msg(message)
+    VALUES (
+        CONCAT(
+            NEW.e_name,
+            ' salary changed from ',
+            OLD.salary,
+            ' to ',
+            NEW.salary
+        )
+    );
+END //
+
+DELIMITER ;
+
+SELECT * FROM emp_msg;
+
+
+--   TRIGGER FOR DELETE
+
+delete from employee where e_id=3;
+
+DELIMITER //
+
+CREATE TRIGGER emp_after_delete
+AFTER DELETE
+ON employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO emp_msg(message)
+    VALUES (
+        CONCAT(
+            'Employee deleted: ',
+            OLD.e_name,
+            ', Salary was: ',
+            OLD.salary
+        )
+    );
+END //
+
+DELIMITER ;
+
+SELECT * FROM emp_msg;
+
+
+
+
